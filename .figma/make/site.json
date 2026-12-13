@@ -1,0 +1,10 @@
+{
+  "description": "This user-friendly mobile app helps individuals manage their finances by tracking savings, setting goals, analyzing spending, and reviewing financial history.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

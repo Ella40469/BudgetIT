@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&family=Nunito:wght@400..800&family=Caveat:wght@500..700&display=swap');
+@import 'tailwindcss';
+
+/* Only show keyboard hints to people using a mouse/trackpad + keyboard */
+@custom-variant fine (@media (pointer: fine));
+
+@theme {
+  --font-display: 'Fraunces', ui-serif, Georgia, serif;
+  --font-sans: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+  --font-hand: 'Caveat', 'Segoe Print', cursive;
+
+  /* Paper + ink (pulled from the cream walls and plum outlines of the room) */
+  --color-paper: #fbf7f1;
+  --color-paper-2: #f3eef9;
+  --color-ink: #352c4b;
+  --color-ink-soft: #625879;
+  --color-ink-faint: #8f86a8;
+
+  /* Brand palette */
+  --color-wisteria: #a596d3;
+  --color-lavender: #b6a5e8;
+  --color-dusk: #968bc0;
+  --color-periwinkle: #c8b6ff;
+  --color-iris: #887caf;
+  --color-mist: #cdbdff;
+  --color-plum: #5e5190;
+  --color-plum-deep: #4f437d;
+
+  /* Gouache accents for status */
+  --color-sage: #5f8a6e;
+  --color-sage-soft: #e3eee4;
+  --color-ochre: #b47b22;
+  --color-ochre-soft: #f8ebd3;
+  --color-clay: #a8455b;
+  --color-clay-soft: #f7e1e4;
+  --color-peach-soft: #fcebe1;
+  --color-wood-soft: #f4e8da;
+}
+
+@layer base {
+  html,
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+  .font-display {
+    font-variation-settings: 'SOFT' 100, 'WONK' 0;
+  }
+  ::selection {
+    background: var(--color-periwinkle);
+    color: var(--color-ink);
+  }
+}
+
+/* Paper grain laid over painted surfaces */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.32;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .27 0 0 0 0 .42 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Rough, dry-brush edges for decorative paint layers (defs live in GouacheDefs) */
+.paint-edge {
+  filter: url(#gouache-edge);
+}
+.paint-soft {
+  filter: url(#gouache-soft);
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes toast-progress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* Room objects on the home screen: the glow follows each painted silhouette */
+.scene-obj {
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 5px 5px rgba(53, 44, 75, 0.28));
+  transition:
+    transform 0.28s cubic-bezier(0.3, 1.5, 0.5, 1),
+    filter 0.25s ease;
+}
+.peer:hover ~ .scene-obj {
+  transform: translateY(-3%) scale(1.04);
+  filter: drop-shadow(0 0 1.5px #fffaf0) drop-shadow(0 0 9px rgba(255, 246, 228, 0.95)) drop-shadow(0 8px 8px rgba(53, 44, 75, 0.3));
+}
+.peer:focus-visible ~ .scene-obj {
+  transform: translateY(-3%) scale(1.04);
+  filter: drop-shadow(0 0 1px #5e5190) drop-shadow(0 0 1.5px #5e5190) drop-shadow(0 0 1.5px #5e5190) drop-shadow(0 0 10px rgba(255, 246, 228, 0.9));
+}
+.peer:active ~ .scene-obj {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-obj {
+    transition: none;
+  }
+  .peer:hover ~ .scene-obj,
+  .peer:focus-visible ~ .scene-obj {
+    transform: none;
+  }
+}
